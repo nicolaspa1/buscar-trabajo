@@ -6,7 +6,7 @@ Cada dato lleva la fecha en que la persona lo confirmó. Si algo cambia, reempla
 - Nombre legal:
 - Correo:                          | Teléfono (con código de país):
 - Ciudad y país:                   | Zona horaria:
-- LinkedIn:                        | GitHub / portafolio:
+- LinkedIn:                        | Portafolio / publicaciones:
 - Idiomas y nivel (ej. Español nativo, Inglés B2):
 - Años de experiencia (desde):
 - Empleo actual (si terminó, fecha exacta de salida):

@@ -12,15 +12,15 @@ spec.json: {"titulo", "resumen", "habilidades": [[grupo, "a, b"]], "vinetas": {i
             "proyectos": [claves], "proyectos_primero": bool, "idioma": "es"|"en" (opcional)}
 
 Sale con código 1 si falta una clave, si el PDF no se pudo generar o si tiene más de una página.
-Las habilidades que no están en "tecnologias_verificadas" se informan como advertencia (código 0).
+Las habilidades que no están en "habilidades_verificadas" se informan como advertencia (código 0).
 """
 import html, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 TXT = {
     'es': {'resumen': 'Resumen', 'exp': 'Experiencia', 'proy': 'Proyectos', 'hab': 'Habilidades',
-           'edu': 'Educación', 'idiomas': 'Idiomas', 'tec': 'Tecnologías'},
+           'edu': 'Educación', 'idiomas': 'Idiomas', 'tec': 'Herramientas'},
     'en': {'resumen': 'Summary', 'exp': 'Work Experience', 'proy': 'Projects', 'hab': 'Skills',
-           'edu': 'Education', 'idiomas': 'Languages', 'tec': 'Tech stack'},
+           'edu': 'Education', 'idiomas': 'Languages', 'tec': 'Tools'},
 }
 CSS = '''@page{size:%s;margin:9mm 13mm}body{font-family:Arial,Helvetica,sans-serif;font-size:9.3pt;line-height:1.18;color:#111;margin:0}
 a{color:#111}h1{font-size:18pt;margin:0}p{margin:1pt 0}.t{font-size:11.5pt}
@@ -59,11 +59,11 @@ def claves(h):
         print('\n[proyectos]')
         for k, (titulo, desc) in h['proyectos'].items():
             print(f'  {k}: {titulo}: {desc}')
-    print('\n[tecnologias_verificadas]', ', '.join(h.get('tecnologias_verificadas', [])))
+    print('\n[habilidades_verificadas]', ', '.join(h.get('habilidades_verificadas', h.get('tecnologias_verificadas', []))))
 
 
 def no_verificadas(h, spec):
-    ver = {x.strip().lower() for x in h.get('tecnologias_verificadas', [])}
+    ver = {x.strip().lower() for x in h.get('habilidades_verificadas', h.get('tecnologias_verificadas', []))}
     if not ver:
         return []
     fuera = []
@@ -101,8 +101,9 @@ def render(h, spec):
         parts.append(f'<h3>{esc(t["cargo"])}, {esc(t["empresa"])} <span style="font-weight:normal">| {esc(lugar)}</span></h3>')
         if ks:
             parts.append('<ul>' + ''.join(f'<li>{esc(t["vinetas"][k])}</li>' for k in ks) + '</ul>')
-        if t.get('tecnologias'):
-            parts.append(f'<p><b>{T["tec"]}:</b> {esc(t["tecnologias"])}</p>')
+        herr = t.get('herramientas') or t.get('tecnologias')
+        if herr:
+            parts.append(f'<p><b>{T["tec"]}:</b> {esc(herr)}</p>')
     if not spec.get('proyectos_primero'):
         parts.append(proyectos())
     hab = list(spec.get('habilidades', []))
@@ -138,9 +139,12 @@ def validar_claves(h, spec):
             errores.append(f'proyecto "{k}" no existe en hechos.json')
     if not spec.get('resumen'):
         errores.append('falta "resumen" en el spec')
-    for campo in ('nombre',):
-        if not h.get(campo):
-            errores.append(f'falta "{campo}" en hechos.json')
+    if not h.get('nombre') or h.get('nombre') == 'COMPLETAR' or h.get('_completar'):
+        errores.append('hechos.json todavía es la plantilla: llénalo con los datos reales de la persona y borra "_completar"')
+    if h.get('_ejemplo'):
+        errores.append('hechos.json es el EJEMPLO ficticio: no se puede usar para una CV real')
+    if not h.get('experiencia'):
+        errores.append('hechos.json no tiene experiencia')
     return errores
 
 
@@ -201,7 +205,7 @@ def crear(h, spec, carpeta, reemplazar, solo_html):
     with open(os.path.join(carpeta, 'spec.json'), 'w', encoding='utf-8') as f:
         json.dump(spec, f, ensure_ascii=False, indent=1)
     for x in no_verificadas(h, spec):
-        print(f'ADVERTENCIA: "{x}" no está en tecnologias_verificadas. Quítala o confírmala con la persona.')
+        print(f'ADVERTENCIA: "{x}" no está en habilidades_verificadas. Quítala o confírmala con la persona.')
     if solo_html:
         print('ok (solo HTML):', html_path)
         return

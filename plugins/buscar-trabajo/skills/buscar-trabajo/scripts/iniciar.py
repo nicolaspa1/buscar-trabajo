@@ -16,7 +16,7 @@ def main():
     raiz = os.path.abspath(sys.argv[1])
     for d in ('perfil', 'cv', 'aplicaciones/fichas', 'aplicaciones/avisos', 'aplicaciones/reservas'):
         os.makedirs(os.path.join(raiz, d), exist_ok=True)
-    copias = {'perfil/ficha.md': 'assets/ficha-plantilla.md', 'perfil/hechos.json': 'assets/hechos-ejemplo.json'}
+    copias = {'perfil/ficha.md': 'assets/ficha-plantilla.md', 'perfil/hechos.json': 'assets/hechos-plantilla.json'}
     textos = {
         'seguimiento.md': None,
         'proximos-pasos.md': '# Próximos pasos\n\nÚltima revisión del correo: (ninguna)\n\n## Urgente\n\n## Pendiente de la persona\n\n## Notas por fecha\n',

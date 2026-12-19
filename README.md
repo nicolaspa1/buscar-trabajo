@@ -1,8 +1,8 @@
 # Buscar trabajo con Claude
 
-Un asistente que te ayuda a buscar empleo desde tu computador:
-- arma tu perfil a partir de tu hoja de vida;
-- busca vacantes;
+Un asistente que te ayuda a buscar empleo desde tu computador, en **cualquier área**: relaciones internacionales, salud, finanzas, educación, tecnología, etc.
+- te hace unas preguntas (qué buscas, cuánto quieres ganar, dónde) y arma tu perfil con tu hoja de vida;
+- busca vacantes recientes (de las últimas 1 a 4 semanas) en LinkedIn y en los portales de tu área;
 - adapta tu CV a cada vacante, en una página;
 - llena las solicitudes contigo;
 - lleva el seguimiento de cada una;

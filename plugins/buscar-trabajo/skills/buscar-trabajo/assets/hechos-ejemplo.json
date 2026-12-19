@@ -13,8 +13,12 @@
    "empresa": "Tiendas Ejemplo S.A.",
    "lugar": "Medellín, Colombia",
    "fechas": "Mar 2022 - Actual",
-   "tecnologias": "SQL, Python, Power BI, BigQuery",
-   "por_defecto": ["tablero", "pronostico", "automatizacion"],
+   "herramientas": "SQL, Python, Power BI, BigQuery",
+   "por_defecto": [
+    "tablero",
+    "pronostico",
+    "automatizacion"
+   ],
    "vinetas": {
     "tablero": "Construí el tablero de ventas diario en Power BI que usan 40 gerentes de tienda para decidir pedidos.",
     "pronostico": "Desarrollé un modelo de pronóstico de demanda en Python que redujo el inventario sobrante en un 12 % en 6 meses.",
@@ -28,8 +32,11 @@
    "empresa": "Banco Ejemplo",
    "lugar": "Bogotá, Colombia",
    "fechas": "Ene 2019 - Feb 2022",
-   "tecnologias": "SQL, Excel, Tableau",
-   "por_defecto": ["riesgo", "calidad"],
+   "herramientas": "SQL, Excel, Tableau",
+   "por_defecto": [
+    "riesgo",
+    "calidad"
+   ],
    "vinetas": {
     "riesgo": "Mantuve los reportes mensuales de riesgo de crédito para el área de cobranza.",
     "calidad": "Creé validaciones de calidad de datos en SQL que detectaron registros duplicados en la base de clientes."
@@ -37,12 +44,36 @@
   }
  ],
  "proyectos": {
-  "kaggle": ["Análisis de movilidad (proyecto propio)", "Limpieza y visualización de datos abiertos de transporte de Medellín con Python y pandas; publicado en GitHub."]
+  "kaggle": [
+   "Análisis de movilidad (proyecto propio)",
+   "Limpieza y visualización de datos abiertos de transporte de Medellín con Python y pandas; publicado en GitHub."
+  ]
  },
  "educacion": [
-  {"titulo": "Especialización en Analítica", "institucion": "Universidad Ejemplo", "fechas": "2021"},
-  {"titulo": "Ingeniería Industrial", "institucion": "Universidad Ejemplo", "fechas": "2018"}
+  {
+   "titulo": "Especialización en Analítica",
+   "institucion": "Universidad Ejemplo",
+   "fechas": "2021"
+  },
+  {
+   "titulo": "Ingeniería Industrial",
+   "institucion": "Universidad Ejemplo",
+   "fechas": "2018"
+  }
  ],
  "idiomas": "Español (nativo), Inglés (B1)",
- "tecnologias_verificadas": ["SQL", "Python", "pandas", "Power BI", "BigQuery", "Excel", "Tableau", "Estadística", "Pronóstico de demanda", "Visualización de datos", "Calidad de datos"]
+ "habilidades_verificadas": [
+  "SQL",
+  "Python",
+  "pandas",
+  "Power BI",
+  "BigQuery",
+  "Excel",
+  "Tableau",
+  "Estadística",
+  "Pronóstico de demanda",
+  "Visualización de datos",
+  "Calidad de datos"
+ ],
+ "_ejemplo": true
 }

@@ -2,20 +2,37 @@
 
 Estas instrucciones son para Claude Code. Quien las pegó quiere ayuda para buscar empleo y quizás nunca usó una terminal. Habla en su idioma, con frases cortas, un paso a la vez, y sin jerga. Antes de cada comando, explica en una línea qué hace.
 
-## 1. Instalar la skill
+## 1. Instalar la skill (solo descargas públicas, sin cuenta ni git)
 
-Instala el plugin desde este repositorio público. No hace falta cuenta de GitHub.
+La persona no tiene cuenta de GitHub y no necesita una: todo se descarga con `curl` desde enlaces públicos. Explícale en una línea que vas a descargar el asistente a su carpeta de Claude y pide permiso.
 
+**Windows (PowerShell):**
+```powershell
+$zip = "$env:TEMP\buscar-trabajo.zip"; $tmp = "$env:TEMP\buscar-trabajo-src"
+curl.exe -fsSL -o $zip https://github.com/nicolaspa1/buscar-trabajo/archive/refs/heads/main.zip
+if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
+Expand-Archive -Path $zip -DestinationPath $tmp -Force
+$dest = "$env:USERPROFILE\.claude\skills\buscar-trabajo"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
+if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
+Copy-Item -Recurse "$tmp\buscar-trabajo-main\plugins\buscar-trabajo\skills\buscar-trabajo" $dest
+Remove-Item -Recurse -Force $tmp, $zip
+Test-Path "$dest\SKILL.md"
 ```
-claude plugin marketplace add nicolaspa1/buscar-trabajo
-claude plugin install buscar-trabajo@buscar-trabajo
+
+**Mac o Linux:**
+```bash
+tmp=$(mktemp -d) && curl -fsSL -o "$tmp/bt.zip" https://github.com/nicolaspa1/buscar-trabajo/archive/refs/heads/main.zip \
+ && unzip -q "$tmp/bt.zip" -d "$tmp" && mkdir -p ~/.claude/skills && rm -rf ~/.claude/skills/buscar-trabajo \
+ && cp -R "$tmp/buscar-trabajo-main/plugins/buscar-trabajo/skills/buscar-trabajo" ~/.claude/skills/ && rm -rf "$tmp" \
+ && ls ~/.claude/skills/buscar-trabajo/SKILL.md
 ```
 
-Si esos comandos fallan, descarga el repositorio como ZIP desde `https://github.com/nicolaspa1/buscar-trabajo/archive/refs/heads/main.zip`, descomprímelo en una carpeta temporal y copia `plugins/buscar-trabajo/skills/buscar-trabajo` a la carpeta de skills del usuario: `~/.claude/skills/` en Mac o Linux, `%USERPROFILE%\.claude\skills\` en Windows.
+Si la última línea confirma que existe `SKILL.md`, quedó instalada. Para actualizarla más adelante, se repite lo mismo.
 
-Cuando termine, dile a la persona que **cierre Claude Code y lo vuelva a abrir** (`claude`) para que cargue la skill. Después, que escriba: **"Quiero buscar trabajo"**.
+**No hace falta reiniciar:** lee ahora mismo `SKILL.md` desde la carpeta donde quedó instalada y síguelo en esta misma sesión. Sus guías están en `references/` y sus scripts en `scripts/`, en esa misma carpeta. En las próximas sesiones la skill se carga sola cuando la persona diga, por ejemplo, "quiero buscar trabajo".
 
-Si esta sesión ya puede ver la skill `buscar-trabajo`, salta este paso y sigue con el 3.
+Si `curl` falla por la red, pídele que abra en el navegador https://github.com/nicolaspa1/buscar-trabajo/archive/refs/heads/main.zip para que se descargue el ZIP. Después descomprímelo desde su carpeta de Descargas con los mismos pasos.
 
 ## 2. Revisar el computador
 
@@ -25,7 +42,7 @@ Sin instalar nada todavía, revisa:
 
 ## 3. Privacidad, antes de empezar
 
-Todo se guarda en este computador: la carpeta de trabajo, la CV y el seguimiento.
+Todo pasa en **este** computador y con las cuentas de **esta** persona: su carpeta de trabajo, su CV, su navegador, su LinkedIn y su correo. Trabaja solo con su carpeta de trabajo y los archivos que ella te pase. No busques archivos en otras carpetas ni uses memorias, conversaciones anteriores, sesiones remotas u otros agentes de la cuenta: la cuenta de Claude puede ser prestada.
 
 Revisa qué conectores tiene esta sesión, por ejemplo de correo, calendario o Drive. Estos vienen de la cuenta de Claude con la que se inició sesión. Si alguno pertenece a otra persona, porque el correo no coincide con el de quien está usando este computador:
 - **no lo uses** y avísale;
@@ -47,4 +64,9 @@ Si todavía no tiene la extensión, guíala:
 
 ## 4. Empezar
 
-Usa la skill `buscar-trabajo` y sigue su sección "Primera vez". Pide lo que necesites, empezando por la CV u hoja de vida, y lleva a la persona de la mano.
+Usa la skill `buscar-trabajo` y sigue su sección "Primera vez":
+1. Pide la CV u hoja de vida.
+2. Haz la entrevista inicial: objetivo, área y cargos, cuánto quiere ganar, lugar, idiomas, empleadores y desde cuándo buscar vacantes.
+3. Busca en LinkedIn, desde su navegador, y en los portales de su área.
+
+La persona puede ser de cualquier área, por ejemplo relaciones internacionales: usa las fuentes de esa área (`references/fuentes.md`), no las de tecnología.

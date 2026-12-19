@@ -12,9 +12,9 @@ Cada vacante recibe su propia CV: una página, una columna, sin tablas ni ícono
 3. Escribe un `spec.json` en una carpeta temporal:
    ```json
    {
-     "titulo": "Senior Backend Engineer",
+     "titulo": "Analista de Relaciones Internacionales",
      "resumen": "2 a 4 frases con el vocabulario del aviso y solo hechos verificados.",
-     "habilidades": [["Backend", "Java, Kotlin, Spring Boot"], ["Datos", "Kafka, PostgreSQL"]],
+     "habilidades": [["Análisis", "Análisis político, redacción de informes"], ["Idiomas", "Español (nativo), Inglés (C1)"]],
      "vinetas": {"empresa-a": ["clave1", "clave2", "clave3"], "empresa-b": ["clave4"]},
      "proyectos": ["proyecto1"],
      "proyectos_primero": false
@@ -26,14 +26,14 @@ Cada vacante recibe su propia CV: una página, una columna, sin tablas ni ícono
    ```bash
    python3 <skill>/scripts/cv.py crear perfil/hechos.json /ruta/spec.json cv/<NN-empresa-cargo>
    ```
-   El script guarda el PDF, el HTML y una copia del spec. Si sale de más de una página, saca viñetas hasta que quepa. Revisa cada aviso de "no verificada" y quita esa palabra, salvo que la persona confirme que sí la usó. En ese caso, agrégala a `tecnologias_verificadas`.
+   El script guarda el PDF, el HTML y una copia del spec. Si sale de más de una página, saca viñetas hasta que quepa. Revisa cada aviso de "no verificada" y quita esa palabra, salvo que la persona confirme que sí la usó. En ese caso, agrégala a `habilidades_verificadas`.
 
 ## CV en otro idioma
 
 Si el aviso está en un idioma distinto al de `perfil/hechos.json`:
 1. Crea una traducción fiel, por ejemplo `perfil/hechos-en.json`, con las mismas claves y sin agregar ni exagerar nada. "Responsable de" no se convierte en "lideré", ni "coordiné" en "dirigí".
 2. Pon `"idioma": "en"` en esa copia. Los títulos de las secciones salen en ese idioma.
-3. Traduce también `tecnologias_verificadas`. Puedes agregar ahí habilidades que se desprenden directamente de una viñeta verificada, por ejemplo "Dashboards" si una viñeta dice que construyó un tablero.
+3. Traduce también `habilidades_verificadas`. Puedes agregar ahí habilidades que se desprenden directamente de una viñeta verificada, por ejemplo "Dashboards" si una viñeta dice que construyó un tablero.
 4. Anota en la ficha la fecha de la traducción y pídele a la persona que la revise la primera vez.
 
 Cuando la persona corrija un hecho, actualízalo en todas las versiones.

@@ -12,7 +12,7 @@
    "empresa": "Tiendas Ejemplo S.A.",
    "lugar": "Medellín, Colombia",
    "fechas": "Mar 2022 - Actual",
-   "tecnologias": "SQL, Python, Power BI, BigQuery",
+   "herramientas": "SQL, Python, Power BI, BigQuery",
    "por_defecto": [
     "tablero",
     "pronostico",
@@ -31,7 +31,7 @@
    "empresa": "Banco Ejemplo",
    "lugar": "Bogotá, Colombia",
    "fechas": "Ene 2019 - Feb 2022",
-   "tecnologias": "SQL, Excel, Tableau",
+   "herramientas": "SQL, Excel, Tableau",
    "por_defecto": [
     "riesgo",
     "calidad"
@@ -61,7 +61,7 @@
   }
  ],
  "idiomas": "Español (nativo), Inglés (B1)",
- "tecnologias_verificadas": [
+ "habilidades_verificadas": [
   "SQL",
   "Python",
   "pandas",

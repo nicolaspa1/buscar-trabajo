@@ -1,6 +1,6 @@
 ---
 name: buscar-trabajo
-description: Acompaña una búsqueda de empleo de punta a punta. Arma el perfil con hechos verificados de la persona, busca vacantes, adapta una CV de una página para cada una, llena y envía solicitudes en el navegador, lleva el seguimiento, revisa el correo (rechazos, avances, entrevistas) y prepara entrevistas. Úsala siempre que alguien diga que busca trabajo o chamba, que quiere postularse, aplicar o mandar CVs, adaptar la CV a una vacante, revisar respuestas de empresas, saber qué entrevistas tiene o preparar una entrevista, aunque no nombre la skill. Sirve para cualquier profesión, país e idioma.
+description: Acompaña una búsqueda de empleo de punta a punta, en cualquier área (relaciones internacionales, salud, finanzas, programación, etc.). Entrevista a la persona (objetivo, cargos, sueldo, lugar), arma su perfil con hechos verificados de su CV, busca vacantes recientes en LinkedIn y portales de su área, adapta una CV de una página para cada una, llena y envía solicitudes en el navegador, lleva el seguimiento, revisa el correo (rechazos, avances, entrevistas) y prepara entrevistas. Úsala siempre que alguien diga que busca trabajo o chamba, que quiere postularse, aplicar o mandar CVs, adaptar la CV a una vacante, revisar respuestas de empresas, saber qué entrevistas tiene o preparar una entrevista, aunque no nombre la skill. Sirve para cualquier profesión, país e idioma.
 ---
 
 # Buscar trabajo
@@ -13,7 +13,7 @@ Háblale a la persona en su idioma, en frases cortas y sin jerga. Cuando termine
 
 Una CV o una respuesta con un dato falso puede costarle el trabajo a la persona, incluso después de contratada. Por eso:
 - Usa solo hechos que la persona confirmó y que están en `perfil/`. Si falta un dato, pregúntalo. Mientras tanto, deja esa solicitud en espera.
-- No agregues una tecnología o habilidad porque la vacante la pide. Si la persona no la tiene, la CV no la menciona.
+- No agregues una habilidad, herramienta o idioma porque la vacante la pide. Si la persona no la tiene, la CV no la menciona.
 - Cuando confirme algo nuevo, anótalo de inmediato en `perfil/ficha.md` con la fecha. Así ningún otro agente vuelve a preguntarlo ni lo contradice.
 - Si te equivocaste en un dato, corrígelo en todos los archivos y díselo a la persona.
 
@@ -23,11 +23,47 @@ Muchas personas llegan con un prompt corto, por ejemplo "instala esto y sigue lo
 
 1. **Saluda y explica en dos frases qué vas a hacer.** Pregunta su nombre y qué quiere lograr: conseguir trabajo pronto, cambiar de área, mudarse, subir el sueldo, solo mejorar la CV o preparar una entrevista que ya tiene.
 2. **Pide su CV u hoja de vida.** Puede arrastrar el archivo a la ventana, pegar la ruta (en Windows algo como `C:\Users\<usuario>\Downloads\cv.pdf`) o pegar el texto. Si no tiene CV, la arman juntos con preguntas.
-3. **Lee la CV y resume lo que entendiste.** Después pregunta solo lo que falta, en grupos de 3 o 4 preguntas (ver `references/perfil.md`).
-4. **Crea su carpeta de trabajo** en un lugar fácil de encontrar, por ejemplo `Documentos/busqueda-empleo`, y dile dónde quedó.
-5. **Propón un plan según su objetivo** y pide que lo apruebe antes de enviar cualquier cosa.
+3. **Lee la CV y resume lo que entendiste.** Después haz la entrevista inicial (abajo), preguntando solo lo que la CV no responde.
+4. **Crea su carpeta de trabajo** en un lugar fácil de encontrar, por ejemplo `Documentos/busqueda-empleo`, y dile dónde quedó. Guarda las respuestas en `perfil/ficha.md`.
+5. **Propón un plan según su objetivo:** dónde vas a buscar, con qué palabras clave, con qué ventana de tiempo y cuántas solicitudes por semana. Pide que lo apruebe antes de enviar cualquier cosa.
 
-Todo lo de la persona queda en su computador: su carpeta, su navegador y su correo. No uses ni menciones conectores, memorias, archivos o conversaciones que no sean de ella. Si aparece un conector de correo o de otro servicio que no le pertenece, por ejemplo con otro correo, no lo uses: revisa su correo en su propio navegador.
+### Entrevista inicial (corta, para empezar a postular pronto)
+
+La persona quiere empezar a enviar solicitudes rápido. Haz **una sola ronda de 5 preguntas**, en un mensaje, y empieza a buscar en cuanto responda:
+1. ¿Qué cargo o cargos buscas, y en qué área?
+2. ¿Cuánto quieres ganar al mes y cuánto es lo mínimo que aceptarías? Indica la moneda.
+3. ¿Dónde: ciudad, remoto o híbrido? ¿Desde qué países puedes trabajar?
+4. ¿Qué idiomas hablas y con qué nivel?
+5. ¿Desde cuándo puedes empezar?
+
+Usa los valores por defecto para lo demás y díselos en una línea. Puede cambiarlos cuando quiera:
+- vacantes de los últimos 14 días;
+- máximo 3 cargos por empresa;
+- nada se envía sin su visto bueno.
+
+El resto de preguntas, de la lista de abajo, hazlas solo cuando hagan falta, por ejemplo cuando un formulario pida un dato.
+
+En la primera búsqueda, ve directo a LinkedIn (ver `references/buscar.md`) y preséntale entre 5 y 10 vacantes buenas para que elija. Prepara la CV y las respuestas de las que apruebe.
+
+### Preguntas que pueden hacer falta después
+
+Sirven para cualquier área. Adapta los ejemplos a la suya:
+1. **Objetivo:** qué quiere lograr y para cuándo, y qué tan urgente es conseguir trabajo.
+2. **Área y cargos:** en qué área trabaja, por ejemplo relaciones internacionales, salud o programación, qué cargos busca y cómo se llaman en otros idiomas, nivel (práctica, junior, senior, dirección) y si está abierta a cargos cercanos.
+3. **Sueldo:** cuánto quiere ganar (objetivo) y cuánto es lo mínimo que aceptaría, con moneda y si es mensual o anual. Si no sabe, ofrece averiguar rangos de su área y país.
+4. **Lugar y modalidad:** ciudad y país, remoto, híbrido o presencial, desde qué países puede trabajar, si se mudaría y si tiene permiso de trabajo en otros países.
+5. **Idiomas:** cuáles y qué nivel, y si tiene certificados.
+6. **Empleadores:** con qué tipo de organizaciones quiere trabajar (empresas, ONG, organismos internacionales, gobierno, startups) y cuáles evita.
+7. **Disponibilidad:** desde cuándo puede empezar, si hoy tiene trabajo y si la búsqueda es discreta.
+8. **Antigüedad de las vacantes:** por defecto se buscan avisos de los últimos 7 a 14 días, y se amplía a 21 o 30 si hay pocos (ver `references/buscar.md`). Pregúntale si le parece bien.
+9. **Cómo trabajamos:** qué puedes hacer sin preguntarle y qué debe aprobar ella, qué hacer con los correos de rechazo y cuántas solicitudes por semana quiere.
+
+### Solo lo de esta persona, en este computador
+
+Todo pasa en el computador de la persona: su carpeta, su navegador, su LinkedIn y su correo. La cuenta de Claude puede ser prestada, así que:
+- Trabaja solo con archivos de su carpeta de trabajo y los que ella te pase. No busques ni abras archivos en otras carpetas del sistema ni de otros usuarios.
+- No uses conectores de la cuenta (correo, calendario, Drive), memorias, conversaciones anteriores, sesiones remotas ni otros agentes que no sean de ella. Si aparece un conector con un correo que no es el suyo, no lo uses: revisa su correo en su propio navegador.
+- Usa solo su navegador (ver abajo).
 
 ### Navegador: solo el de esta persona
 
@@ -71,7 +107,7 @@ Cada fase tiene su guía. Léela antes de empezar esa fase.
 | Fase | Cuándo | Guía |
 |---|---|---|
 | 1. Perfil | Primera vez, o la persona trae datos nuevos | `references/perfil.md` |
-| 2. Buscar vacantes | Pide más vacantes o mandar más CVs | `references/buscar.md` |
+| 2. Buscar vacantes | Pide vacantes o mandar más CVs | `references/buscar.md` y `references/fuentes.md` |
 | 3. Adaptar la CV | Antes de cada solicitud | `references/cv.md` |
 | 4. Postular | Enviar formularios o correos | `references/postular.md` |
 | 5. Correo y seguimiento | "Revisa el correo", "dame updates", "qué hay hoy" | `references/correo.md` |

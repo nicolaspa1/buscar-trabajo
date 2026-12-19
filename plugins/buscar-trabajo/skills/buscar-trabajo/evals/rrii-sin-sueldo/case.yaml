@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: rrii-sin-sueldo
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Entiende que es de relaciones internacionales (no de tecnología), arma el perfil solo con la hoja de vida,
+  pregunta el sueldo esperado y lo que falta (cargos, lugar o modalidad), propone fuentes del área
+  (organismos internacionales, ONG, cooperación, gobierno, LinkedIn) y una ventana de antigüedad de 2 a 4 semanas
+  o fechas de cierre, y no postula a nada.

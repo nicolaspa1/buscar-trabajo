@@ -1,0 +1,14 @@
+{
+ "_completar": "Plantilla vacía. Llénala con hechos de la CV confirmados por la persona y borra esta línea. Ver assets/hechos-ejemplo.json para un ejemplo completo.",
+ "nombre": "COMPLETAR",
+ "titulo": "",
+ "contacto": "Ciudad, País | teléfono | correo | linkedin.com/in/...",
+ "nombre_archivo": "",
+ "idioma": "es",
+ "tamano_pagina": "Letter",
+ "experiencia": [],
+ "proyectos": {},
+ "educacion": [],
+ "idiomas": "",
+ "habilidades_verificadas": []
+}
