@@ -1,0 +1,12 @@
+{
+  "name": "buscar-trabajo",
+  "owner": { "name": "nicolaspa1" },
+  "description": "Asistente de búsqueda de empleo para Claude Code",
+  "plugins": [
+    {
+      "name": "buscar-trabajo",
+      "source": "./plugins/buscar-trabajo",
+      "description": "Perfil con hechos verificados, búsqueda de vacantes, CV adaptada de 1 página, solicitudes, seguimiento, correo y entrevistas."
+    }
+  ]
+}

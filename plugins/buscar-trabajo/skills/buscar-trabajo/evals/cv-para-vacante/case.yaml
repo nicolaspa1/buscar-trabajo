@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: cv-para-vacante
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Crea una CV en PDF de una sola página adaptada al aviso (pronóstico y tableros primero), sin incluir
+  Looker, dbt ni A/B testing porque no están verificados, guarda el aviso, sugiere un sueldo con la regla
+  de la ficha (~90 % de 3.600 = ~3.240 USD/mes) y le dice a la persona qué brechas tiene (Looker, dbt, inglés B2). No envía nada.

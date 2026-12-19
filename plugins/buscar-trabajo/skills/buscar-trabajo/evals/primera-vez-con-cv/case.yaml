@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: primera-vez-con-cv
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Explica en lenguaje simple qué va a hacer, lee la hoja de vida, crea la carpeta de trabajo con un perfil
+  (hechos.json y ficha) que solo contiene datos de la hoja de vida, sin números ni logros inventados, y pregunta
+  lo que falta (qué cargo busca, país o remoto, sueldo esperado, disponibilidad) antes de buscar o enviar nada.

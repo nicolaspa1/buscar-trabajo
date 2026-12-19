@@ -1,0 +1,8 @@
+{
+  "name": "buscar-trabajo",
+  "version": "1.0.0",
+  "description": "Asistente de búsqueda de empleo: perfil, vacantes, CV adaptada de 1 página, solicitudes, seguimiento, correo y entrevistas.",
+  "author": { "name": "nicolaspa1" },
+  "license": "MIT",
+  "keywords": ["empleo", "cv", "job-search", "entrevistas"]
+}
