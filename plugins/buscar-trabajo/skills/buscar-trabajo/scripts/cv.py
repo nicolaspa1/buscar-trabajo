@@ -198,7 +198,9 @@ def crear(h, spec, carpeta, reemplazar, solo_html):
     if os.path.exists(carpeta) and os.listdir(carpeta) and not reemplazar:
         falla(f'{carpeta} ya existe. Si esa CV ya se envió, usa otra carpeta; si no, agrega --reemplazar')
     os.makedirs(carpeta, exist_ok=True)
-    base = h.get('nombre_archivo') or re.sub(r'\W+', '_', h['nombre']).strip('_') + '_CV'
+    import unicodedata
+    plano = unicodedata.normalize('NFKD', h['nombre']).encode('ascii', 'ignore').decode()
+    base = h.get('nombre_archivo') or re.sub(r'\W+', '_', plano).strip('_') + '_CV'
     html_path = os.path.join(carpeta, base + '.html')
     with open(html_path, 'w', encoding='utf-8') as f:
         f.write(render(h, spec))
